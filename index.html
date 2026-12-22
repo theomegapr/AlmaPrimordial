@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030b11">
+<title>Primordial Soul · ALMA</title>
+<meta name="description" content="Una historia interactiva de ciencia ficción. Próximamente.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff5dd;background:#030b11;isolation:isolate;font-family:Georgia,serif;text-align:center;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding: max(30px,env(safe-area-inset-top)) 16px max(30px,env(safe-area-inset-bottom));gap:24px}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 37%,#1c4248 0,transparent 44%),radial-gradient(ellipse at 50% 110%,#0c3445,transparent 58%),linear-gradient(118deg,#020608,#07151d 50%,#010508)}
+canvas{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+header,footer{font:11px/1.6 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:.48em;text-indent:.48em;color:#efca8b;text-transform:uppercase}
+footer{color:#a9c6c9;font-size:10px;letter-spacing:.32em}
+main{display:grid;justify-items:center;gap:clamp(18px,3vh,35px)}
+svg{display:block;width:min(67vw,36vh,350px);height:auto;filter:drop-shadow(0 0 8px #ffbf5077)}
+h1{font-weight:400;margin:0;line-height:1.19;font-size:clamp(25px,min(8.7vw,7.5vh),74px);text-transform:uppercase;letter-spacing:.14em;text-indent:.14em}
+h1 span{display:block;letter-spacing:.43em;text-indent:.43em;font-size:.88em;color:#f0cf92;margin-top:.12em}
+p{font-size:clamp(17px,4.7vw,22px);line-height:1.55;margin:0;font-style:italic;color:#d3e4e4}
+footer:before{content:"";display:block;width:1px;height:clamp(20px,5vh,52px);margin:0 auto 16px;background:linear-gradient(transparent,#d5ad71)}
+@media(prefers-reduced-motion:no-preference){#light{animation:glow 6s ease-in-out infinite alternate}@keyframes glow{from{opacity:.35}to{opacity:1}}}
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<header>ALMA</header>
+<main>
+<svg viewBox="-165 -165 330 330" aria-hidden="true" fill="none">
+<defs>
+<radialGradient id="a"><stop stop-color="#ffedbb"/><stop offset=".15" stop-color="#fbb960" stop-opacity=".65"/><stop offset="1" stop-color="#e09a48" stop-opacity="0"/></radialGradient>
+<linearGradient id="b" x2="0.3" y2="1"><stop stop-color="#fff3bf"/><stop offset=".5" stop-color="#ecba6d"/><stop offset="1" stop-color="#b28044"/></linearGradient>
+<g id="petals"><circle cy="-40" r="40"/><circle cy="-80" r="40"/><circle cx="34.641" cy="-60" r="40"/></g>
+</defs>
+<g stroke="#eec282" stroke-width=".8">
+<circle r="120"/><circle r="125"/><circle r="141" stroke-dasharray="1 5" opacity=".7"/>
+<circle r="40"/><use href="#petals"/><use href="#petals" transform="rotate(60)"/><use href="#petals" transform="rotate(120)"/><use href="#petals" transform="rotate(180)"/><use href="#petals" transform="rotate(240)"/><use href="#petals" transform="rotate(300)"/>
+</g>
+<path d="M0 -163V-120M0 163V120M-163 0H-120M163 0H120" stroke="#efc987"/>
+<circle r="153" stroke="url(#b)" opacity=".28" stroke-width=".6"/>
+<g fill="#ffdd99"><circle cy="-141" r="3"/><circle cy="141" r="3"/><circle cx="-141" r="3"/><circle cx="141" r="3"/></g>
+<circle id="light" r="65" fill="url(#a)"/><circle r="4" fill="#fffde2"/>
+</svg>
+<h1>Primordial <span>Soul</span></h1>
+<p>¿Qué recuerdas de antes de nacer?</p>
+</main>
+<footer>Próximamente</footer>
+<script>
+const sky=document.querySelector('canvas'),ctx=sky.getContext('2d');
+function stars(){
+const scale=Math.min(window.devicePixelRatio||1,2);
+sky.width=innerWidth*scale;sky.height=innerHeight*scale;
+ctx.scale(scale,scale);
+let seed=17;
+function random(){seed=seed*16807%2147483647;return seed/2147483647}
+for(let i=0;i<Math.min(2000,innerHeight*innerWidth/970);i++){
+const x=random()*innerWidth,y=random()*innerHeight;
+ctx.globalAlpha=.12+random()*.63;
+ctx.fillStyle=i%6?'#cce9ff':'#ffda93';
+ctx.beginPath();ctx.arc(x,y,.2+random()**5*1.05,0,Math.PI*2);ctx.fill()
+}}
+stars();window.addEventListener('resize',stars);
+</script>
+</body>
+</html>
